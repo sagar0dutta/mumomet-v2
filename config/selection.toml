@@ -1,0 +1,33 @@
+# One place for the Fig. 1 excerpt and the defaults the revision is allowed to use.
+# Estimators stay in MatlabMyMoMet/python. Bandwidths below are that package's
+# figures.toml values. Specification D19's 0.012 / 0.016 pair is not applied.
+
+[fig01]
+takes = ["BKO_E1_D1_01_Suku", "BKO_E1_D1_02_Maraka", "BKO_E1_D2_04_Maraka"]
+# D32, note of 19 December 2026: BKO_E1_D2_04_Maraka, group cycles 2–3.
+chosen_take = "BKO_E1_D2_04_Maraka"
+chosen_first_cycle = 2
+
+[modes]
+dancing = ["group", "individual"]
+audiencing = ["audience"]
+all = ["group", "individual", "audience"]
+
+[analysis]
+phase_bandwidth = 0.01
+period_bandwidth = 0.025
+ioi_bandwidth = 0.025
+ioi_minimum = 0.041666666666666664
+bootstrap_draws = 1000
+seed = 0
+period_selector = "earliest"
+# ED Fig. 1 only. The other bands stay at bootstrap_draws.
+tempo_bootstrap_draws = 10000
+
+[voice]
+# The pitch file is already the group-dance song. Do not filter it by a mode label.
+channels = ["Pitch"]
+
+[held]
+# D43: do not write these as final figures until the peak rule is agreed.
+ids = ["fig04b_right", "fig04c_right", "edf07"]
